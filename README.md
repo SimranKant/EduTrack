@@ -202,24 +202,42 @@ $$\text{Final Marks} = \max\Big(\text{Raw Marks} \times (1 - \text{Penalty Rate}
 
 ```mermaid
 flowchart TD
-    S([Application Startup]) --> L[Authentication Screen]
-    L -->|Role = ADMIN| A[Admin Control Center]
-    L -->|Role = FACULTY| F[Faculty Management Console]
-    L -->|Role = STUDENT| ST[Student Portal]
-
-    A --> A1[Register Users] & A2[Manage Faculty] & A3[Course Enrollments]
+    S(["Application Startup"]) --> L["Authentication Screen"]
     
-    F --> F1[Publish Coursework]
-    F --> F2[Inspect Live Analytics]
-    F --> F3[Grant Audited Penalty Override]
+    L -->|"Role: ADMIN"| A["Admin Control Center"]
+    L -->|"Role: FACULTY"| F["Faculty Management Console"]
+    L -->|"Role: STUDENT"| ST["Student Portal"]
 
-    ST --> ST1[Track Enrolled Courses]
-    ST --> ST2[Upload Digital Submission]
-    ST2 --> ST3{Policy Engine Evaluation}
-    ST3 -->|Within Grace Window| ST4[ON_TIME: 0% Penalty]
-    ST3 -->|Within 7 Days| ST5[LATE: Graduated Penalty with 20% Floor]
-    ST3 -->|Past 7 Days| ST6[REJECTED: 0 Marks]
-    ST4 & ST5 & ST6 --> ST7[Commit DB Record + Serialized Archive .ser]
+    A --> A1["User Provisioning"]
+    A --> A2["Faculty Management"]
+    A --> A3["Course Enrollments"]
+    
+    F --> F1["Publish Coursework"]
+    F --> F2["Inspect Live Analytics"]
+    F --> F3["Grant Audited Override"]
+
+    ST --> ST1["Track Enrolled Courses"]
+    ST --> ST2["Upload Digital Submission"]
+    ST2 --> ST3{"Policy Engine Evaluation"}
+    
+    ST3 -->|"Within Grace Window"| ST4["ON_TIME (0% Penalty)"]
+    ST3 -->|"Within 7 Days"| ST5["LATE (Graduated + 20% Floor)"]
+    ST3 -->|"Past 7 Days"| ST6["REJECTED (0 Marks)"]
+    
+    ST4 --> ST7["Commit DB Record + Serialized Archive"]
+    ST5 --> ST7
+    ST6 --> ST7
+
+    style S fill:#38bdf8,stroke:#0369a1,color:#000000,stroke-width:2px
+    style L fill:#fde047,stroke:#a16207,color:#000000,stroke-width:2px
+    style A fill:#c084fc,stroke:#7e22ce,color:#000000,stroke-width:2px
+    style F fill:#818cf8,stroke:#4338ca,color:#000000,stroke-width:2px
+    style ST fill:#4ade80,stroke:#15803d,color:#000000,stroke-width:2px
+    style ST3 fill:#fde047,stroke:#a16207,color:#000000,stroke-width:2px
+    style ST4 fill:#4ade80,stroke:#15803d,color:#000000,stroke-width:2px
+    style ST5 fill:#fb923c,stroke:#c2410c,color:#000000,stroke-width:2px
+    style ST6 fill:#f87171,stroke:#b91c1c,color:#000000,stroke-width:2px
+    style ST7 fill:#38bdf8,stroke:#0369a1,color:#000000,stroke-width:2px
 ```
 
 ### 1. Administrator Workflow
